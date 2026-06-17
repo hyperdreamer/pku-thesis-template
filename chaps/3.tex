@@ -1,0 +1,57 @@
+\chapter{实验与分析}
+\label{chap:experiment}
+
+本章演示表格与多子图的排版。请替换为你自己的实验内容。
+
+\section{表格}
+
+表格使用 \verb|table| 环境，配以 \verb|\bicaption| 双语题注。示例见
+表~\ref{tab:platform}。
+%%%
+\begin{table}[!ht]
+  \bicaption[实验平台配置]{实验平台配置\label{tab:platform}}{Experimental platform}
+  \centering
+  \begin{tabular}{|c|c|}\hline
+    项目 & 配置 \\ \hline
+    CPU      & 示例处理器 \\ \hline
+    内存     & 16 GB \\ \hline
+    操作系统 & Linux \\ \hline
+    编程语言 & Python / C++ \\ \hline
+  \end{tabular}
+\end{table}
+%%%
+
+\verb|multirow| 宏包已加载，可用于跨行合并单元格，示例见表~\ref{tab:results}。
+%%%
+\begin{table}[!ht]
+  \bicaption[实验结果对比]{实验结果对比\label{tab:results}}{Comparison of results}
+  \centering
+  \begin{tabular}{|c|c|c|c|}\hline
+    \multirow{2}{*}{方法} & \multicolumn{2}{c|}{指标} & \multirow{2}{*}{备注} \\ \cline{2-3}
+                          & 准确率 & 耗时(s) &       \\ \hline
+    方法 A & 0.85 & 12.3 & 基线 \\ \hline
+    方法 B & 0.91 & 10.8 & 本文 \\ \hline
+  \end{tabular}
+\end{table}
+%%%
+
+\section{多子图}
+
+使用 \verb|minipage| 并排放置多张子图，示例见图~\ref{fig:sub-a} 与
+图~\ref{fig:sub-b}。
+%%%
+\begin{figure}[!ht]
+  \centering
+  \begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{example}
+    \bicaption[子图甲]{子图甲\label{fig:sub-a}}{Subfigure A}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{example}
+    \bicaption[子图乙]{子图乙\label{fig:sub-b}}{Subfigure B}
+  \end{minipage}
+\end{figure}
+%%%

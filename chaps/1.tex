@@ -1,0 +1,46 @@
+\chapter{绪论}
+\label{chap:intro}
+
+本章是论文的绪论，用于介绍研究背景、意义与论文组织结构。下面的内容是模板示例，
+请替换为你自己的论文内容。
+
+\section{研究背景与意义}
+
+这里介绍课题的研究背景。正文中引用参考文献使用 \verb|\cite| 命令，例如经典著作
+\cite{example-book} 与一篇期刊论文 \cite{example-article}。脚注使用
+\verb|\footnote| 命令\footnote{这是一个脚注示例，可用于补充说明而不打断正文。}。
+
+\section{国内外研究现状}
+
+本节综述相关领域的研究现状。可以使用无序列表罗列要点：
+\begin{itemize}
+  \item 第一个要点的说明文字；
+  \item 第二个要点的说明文字；
+  \item 第三个要点的说明文字。
+\end{itemize}
+
+也可以使用有序列表：
+\begin{enumerate}
+  \item 第一步；
+  \item 第二步；
+  \item 第三步。
+\end{enumerate}
+
+\section{插图示例}
+
+插图使用 \verb|figure| 环境，配以 \verb|\bicaption| 提供中英文双语题注，并用
+\verb|\label| 设置交叉引用。图片放在 \verb|figures/| 目录下，\verb|graphicspath|
+已在 \texttt{mydefs.tex} 中设置。如图~\ref{fig:example} 所示。
+%%%
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=.5\textwidth]{example}
+  \bicaption[示例插图]{示例插图\label{fig:example}}{An example figure}
+\end{figure}
+%%%
+
+\section{论文组织结构}
+
+本节介绍论文各章的内容安排。例如：第~\ref{chap:intro}~章为绪论；
+第~\ref{chap:method}~章介绍研究方法；第~\ref{chap:experiment}~章给出实验与分
+析；最后给出结论。

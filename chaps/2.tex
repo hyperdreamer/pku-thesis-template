@@ -1,0 +1,53 @@
+\chapter{研究方法}
+\label{chap:method}
+
+本章演示公式、定理、定义等数学元素的排版。请替换为你自己的方法论内容。
+
+\section{数学公式}
+
+行内公式直接用美元符号包裹，例如 $a^2 + b^2 = c^2$。带编号的独立公式使用
+\verb|equation| 环境，如式~\eqref{eq:gaussian} 所示：
+\begin{equation}
+  f(x) = \frac{1}{\sqrt{2\pi}\,\sigma}
+         \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+  \label{eq:gaussian}
+\end{equation}
+
+多行对齐公式使用 \verb|align| 环境：
+\begin{align}
+  (x+y)^2 &= x^2 + 2xy + y^2, \label{eq:expand1}\\
+  (x-y)^2 &= x^2 - 2xy + y^2. \label{eq:expand2}
+\end{align}
+
+\texttt{mydefs.tex} 中预定义了一些常用的数学符号宏，例如实数集 $\RealNS$、整数集
+$\IntNS$ 以及花体符号 $\Cspace$、$\Wspace$。可按需增删。
+
+\section{定义与定理}
+
+\verb|definition| 环境已在 \texttt{mydefs.tex} 中按章编号定义，可仿照添加引理、
+定理等环境。
+
+\begin{definition}[度量空间]
+  设 $X$ 为非空集合，若映射 $d: X \times X \to \RealNS$ 对任意
+  $x, y, z \in X$ 满足非负性、对称性与三角不等式，则称 $(X, d)$ 为度量空间。
+\end{definition}
+
+\section{算法}
+
+算法使用 \verb|algorithm2e| 宏包排版，中文标题“算法”已在 \texttt{mydefs.tex}
+中定制。示例见算法~\ref{alg:example}。
+%%%
+\begin{algorithm}[!ht]
+  \caption{示例算法：求最大值}
+  \label{alg:example}
+  \KwIn{数组 $A[1\ldots n]$}
+  \KwOut{最大值 $m$}
+  $m \gets A[1]$\;
+  \For{$i \gets 2$ \KwTo $n$}{
+    \If{$A[i] > m$}{
+      $m \gets A[i]$\;
+    }
+  }
+  \Return $m$\;
+\end{algorithm}
+%%%

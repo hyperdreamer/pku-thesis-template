@@ -1,0 +1,76 @@
+%% ============================================================
+%%  北京大学研究生学位论文模板 (PKU thesis template)
+%%  Toolchain: XeLaTeX + ctex + chinesebst   (run `make`)
+%%  Fill in the metadata below and edit the chapters in chaps/.
+%% ============================================================
+
+%\documentclass{pkuthss}         % oneside (default)
+\documentclass[twoside]{pkuthss} % twoside (for print binding)
+
+\input{chaps/mydefs}  %% 个人宏包与命令设置都放在 mydefs.tex 中
+
+%\includeonly{chaps/1}  %% 只编译单章以加快速度 (首次完整编译后可用)
+
+\begin{document}
+
+%% ---------- 中文封面信息 (Chinese cover metadata) ----------
+\title{论文中文标题\\（副标题或第二行）}
+
+\fancytitle{论文中文标题}        % 用于书脊/页眉的短标题
+
+\author{张三}                    % 作者姓名
+
+\degree{硕士}                    % 学位: 硕士 / 博士
+
+\studentid{20000000000}          % 学号
+
+\school{XX学院}                  % 院系
+
+\major{XX专业}                   % 专业
+
+\direction{XX研究方向}           % 研究方向
+
+\supervisor{李四\ 教授}          % 导师
+
+\lab{XX实验室}                   % 实验室 / 研究所
+
+\year{2026}
+
+\month{6}
+
+\keywords{关键词一、关键词二、关键词三}
+
+%% ---------- 英文封面信息 (English cover metadata) ----------
+\etitle{English Title of the Thesis Goes Here}
+
+\eauthor{San Zhang}
+
+\emajor{Name of the Major}
+
+\esupervisor{Prof.~Si Li}
+
+\ekeywords{Keyword One, Keyword Two, Keyword Three}
+
+\maketitle
+
+
+\frontmatter
+\pagenumbering{Roman}
+\include{chaps/abstract}   % 中文摘要
+\include{chaps/eabstract}  % 英文摘要
+
+\newtableofcontents        % 目录
+\listoffigtabs             % 图表索引
+
+\mainmatter
+\include{chaps/1}          % 第一章
+\include{chaps/2}          % 第二章
+\include{chaps/3}          % 第三章
+\include{chaps/conclusion} % 结论
+
+\backmatter
+\pkubib{chaps/bib}             % 参考文献
+\include{chaps/researchfruit}  % 攻读学位期间的研究成果
+\include{chaps/thanks}         % 致谢
+
+\end{document}

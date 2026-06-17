@@ -1,0 +1,57 @@
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+%\usepackage[amsmath,thmmarks,hyperref]{ntheorem}
+%\usepackage[all,import]{xy} %交换图表
+\usepackage{verbatim} %防止verbatim环境造成memory overflow
+\usepackage[linesnumbered, ruled, vlined, lined]{algorithm2e}
+\usepackage{setspace}
+\usepackage{multirow} % for making beautiful table
+% ccmap removed: it is a pdfTeX-only package and is unnecessary/incompatible
+% under XeLaTeX, which embeds proper ToUnicode CMaps automatically.
+
+% algorithm2e 中文标题定制
+\renewcommand{\algorithmcfname}{算法}
+\makeatletter
+\renewcommand{\algocf@captiontext}[2]{#1\algocf@typo\quad \AlCapFnt{}#2}
+\makeatother
+
+\newcommand{\encaption}
+
+% Under XeLaTeX, hyperref auto-detects the xetex driver and produces proper
+% Unicode PDF bookmarks natively, so the old \ifpdf pdftex/dvipdfm split and
+% the CJKbookmarks/GBK \special hacks are no longer needed.
+\usepackage{hyperref}
+\hypersetup{bookmarksnumbered,%
+            colorlinks=false,%
+            hidelinks,% suppress the link border boxes (print-friendly, matches legacy look)
+            plainpages=false,pdfstartview=FitH}
+
+\graphicspath{{figures/}} % path of figures
+
+% user defined command
+\newcommand{\Cspace}{\mathcal{C}}
+\newcommand{\Wspace}{\mathcal{W}}
+\newcommand{\Time}{\mathcal{T}}
+\newcommand{\Obs}{\mathcal{O}}
+\newcommand{\Rob}{\mathcal{R}}
+\newcommand{\RealNS}{\mathbb{R}}
+\newcommand{\IntNS}{\mathbb{Z}}
+\newcommand{\CT}{\Cspace\times\Time}
+
+\newcommand{\Procedure}[1]{{\tt #1}}
+\newcommand{\myurl}[1]{{\footnotesize\url{#1}}}
+
+%\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+%\numberwithin{equation}{chapter}   %% 设置方程分章编号
+%
+%\theorembodyfont{\kaishu}
+%\theoremheaderfont{\heiti}
+\newtheorem{definition}{定义}[chapter]
+%\newtheorem{lemma}[definition]{引理}
+%\newtheorem{proposition}[definition]{命题}
+%\newtheorem{theorem}[definition]{定理}
+%\newtheorem{corollary}[definition]{推论}
+%\theorembodyfont{\songti}
+%\newtheorem{example}[definition]{例}
+%\newtheorem*{remark}{注\ }
+%\theoremsymbol{\ensuremath{\square}}
+%\newtheorem*{proof}{证明}
