@@ -1,26 +1,27 @@
-# Makefile
-# $Id: Makefile 2007-09-03 09:08:43 GMT$
+# Makefile — generate PKU logo/wordmark images from PostScript sources.
+# File-based rules: each image regenerates only when its .ps source changes.
 
-GS=gs
-OPTS=-q -dSAFER -dNOPAUSE -dBATCH
-LOGOG=-dDEVICEWIDTHPOINTS=400 -dDEVICEHEIGHTPOINTS=400
-WORDG=-dDEVICEWIDTHPOINTS=525 -dDEVICEHEIGHTPOINTS=150
+GS    = gs
+OPTS  = -q -dSAFER -dNOPAUSE -dBATCH
+LOGOG = -dDEVICEWIDTHPOINTS=400 -dDEVICEHEIGHTPOINTS=400
+WORDG = -dDEVICEWIDTHPOINTS=525 -dDEVICEHEIGHTPOINTS=150
 
-.PHONY: eps pdf all clean
+.PHONY: all eps pdf clean
 
-all: eps pdf
+all: pdf eps
 
-eps:
-	$(GS) $(OPTS) -sDEVICE=eps2write $(LOGOG) \
-		-sOutputFile=pkulogo.eps -f pkulogo.ps
-	$(GS) $(OPTS) -sDEVICE=eps2write $(WORDG) \
-		-sOutputFile=pkuword.eps -f pkuword.ps
+pdf: pkulogo.pdf pkuword.pdf
+eps: pkulogo.eps pkuword.eps
 
-pdf:
-	$(GS) $(OPTS) -sDEVICE=pdfwrite $(LOGOG) \
-		-sOutputFile=pkulogo.pdf -f pkulogo.ps
-	$(GS) $(OPTS) -sDEVICE=pdfwrite $(WORDG) \
-		-sOutputFile=pkuword.pdf -f pkuword.ps
+pkulogo.pdf: pkulogo.ps
+	$(GS) $(OPTS) -sDEVICE=pdfwrite $(LOGOG) -sOutputFile=$@ -f $<
+pkuword.pdf: pkuword.ps
+	$(GS) $(OPTS) -sDEVICE=pdfwrite $(WORDG) -sOutputFile=$@ -f $<
+
+pkulogo.eps: pkulogo.ps
+	$(GS) $(OPTS) -sDEVICE=eps2write $(LOGOG) -sOutputFile=$@ -f $<
+pkuword.eps: pkuword.ps
+	$(GS) $(OPTS) -sDEVICE=eps2write $(WORDG) -sOutputFile=$@ -f $<
 
 clean:
 	-@rm -f *.pdf *.eps
